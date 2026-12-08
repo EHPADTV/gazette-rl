@@ -1,0 +1,93 @@
+{
+  "gazette": {
+    "titre": "La Gazette de l'EHPAD",
+    "bandeau": "Édition spéciale Rocket League",
+    "sous_titre": "Toute la scène e-sport Rocket League, vérifiée et servie tiède",
+    "pied": "twitch.tv/EHPADTV · Prochaine édition à {prochaine} h",
+    "nom_webhook": "La Gazette de l'EHPAD · Rocket League",
+    "nom_flash": "🚨 FLASH SPÉCIAL ROCKET LEAGUE",
+    "avatar_url": "",
+    "heures_editions": [
+      7,
+      13,
+      19
+    ],
+    "noms_editions": {
+      "7": "Édition du petit-déj'",
+      "13": "Édition du déjeuner",
+      "19": "Édition de la soupe du soir"
+    },
+    "fuseau": "Europe/Paris",
+    "publier_si_vide": false
+  },
+  "liquipedia": {
+    "tiers_max": 2,
+    "programme_heures": 24,
+    "max_resultats": 30,
+    "max_programme": 16,
+    "max_tableaux": 3,
+    "max_transferts": 16
+  },
+  "equipes_suivies": [
+    "Karmine Corp",
+    "Gentle Mates",
+    "Team Vitality"
+  ],
+  "verification": {
+    "sources_minimum": 2,
+    "afficher_rumeurs": false,
+    "max_articles": 10,
+    "articles_detailles": 6
+  },
+  "medias": {
+    "flux": [
+      {
+        "nom": "Google Actus FR",
+        "url": "https://news.google.com/rss/search?q=%22Rocket+League%22+OR+RLCS+when:1d&hl=fr&gl=FR&ceid=FR:fr"
+      },
+      {
+        "nom": "Google News EN",
+        "url": "https://news.google.com/rss/search?q=RLCS+OR+%22Rocket+League+esports%22+when:1d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "nom": "Dot Esports",
+        "url": "https://dotesports.com/rocket-league/feed"
+      }
+    ],
+    "medias_fiables": [
+      "Sheep Esports",
+      "Dexerto",
+      "Dot Esports",
+      "Esports Insider",
+      "Strafe",
+      "esports.gg",
+      "Millenium",
+      "L'Équipe",
+      "L'Equipe",
+      "Jeuxvideo.com",
+      "Rocket League",
+      "Liquipedia",
+      "The Esports Advocate",
+      "Esports.net",
+      "GGRecon",
+      "Win.gg",
+      "Le Monde",
+      "franceinfo",
+      "Ouest-France",
+      "Le Parisien",
+      "BFMTV",
+      "RMC Sport",
+      "ESPN"
+    ]
+  },
+  "comptes_officiels": {
+    "_aide": "Flux RSS gratuits de comptes officiels (ex. Bluesky : https://bsky.app/profile/NOM/rss). Ce qu'ils publient compte comme officiel.",
+    "flux": []
+  },
+  "flash": {
+    "_aide": "Entre deux éditions, publie tout de suite les actus confirmées et les résultats importants.",
+    "actif": false,
+    "tiers_max": 1,
+    "max_actus": 3
+  }
+}
