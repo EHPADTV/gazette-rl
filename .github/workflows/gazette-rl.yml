@@ -1,0 +1,52 @@
+name: Gazette RL
+
+on:
+  schedule:
+    - cron: "3 5,6,11,12,17,18 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Publier une édition de test tout de suite"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gazette-rl
+  cancel-in-progress: false
+
+jobs:
+  gazette:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Préparer et publier la gazette
+        env:
+          DISCORD_WEBHOOK_RL: ${{ secrets.DISCORD_WEBHOOK_RL }}
+          LIQUIPEDIA_API_KEY: ${{ secrets.LIQUIPEDIA_API_KEY }}
+          FORCER: ${{ github.event_name == 'workflow_dispatch' && inputs.test && '1' || '0' }}
+        run: python bot_rl.py
+
+      - name: Sauvegarder l'état
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Gazette RL : mise à jour de l'état"
+            git pull --rebase
+            git push
+          fi
